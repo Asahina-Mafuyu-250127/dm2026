@@ -1,0 +1,2 @@
+-r task1/requirements.txt
+-r task2/requirements.txt

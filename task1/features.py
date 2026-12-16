@@ -2,7 +2,9 @@
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 from pathlib import Path
-from urllib.request import urlretrieve
+from tempfile import NamedTemporaryFile
+from urllib.request import urlopen
+from shutil import copyfileobj
 
 import numpy as np
 from PIL import Image
@@ -22,7 +24,18 @@ def backbone():
     CACHE.mkdir(exist_ok=True)
     path = CACHE / WEIGHTS
     if not path.exists():
-        urlretrieve("https://download.pytorch.org/models/" + WEIGHTS, path)
+        url = "https://download.pytorch.org/models/" + WEIGHTS
+        print("Downloading ResNet-18 weights from", url, flush=True)
+        with NamedTemporaryFile(dir=CACHE, delete=False) as tmp:
+            pending = Path(tmp.name)
+        try:
+            with urlopen(url, timeout=90) as response, pending.open("wb") as target:
+                copyfileobj(response, target)
+            if sha256(pending.read_bytes()).hexdigest() != DIGEST:
+                raise ValueError("ResNet-18 download failed the SHA-256 check")
+            pending.replace(path)
+        finally:
+            pending.unlink(missing_ok=True)
     if sha256(path.read_bytes()).hexdigest() != DIGEST:
         raise ValueError(f"Invalid model checksum. Remove {path} and retry.")
     model = resnet18(weights=None)

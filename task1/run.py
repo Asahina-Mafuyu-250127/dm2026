@@ -82,7 +82,7 @@ def cluster(root, out, refresh):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Unsupervised image clustering")
-    parser.add_argument("--data", type=Path, default=HERE.parent.parent,
+    parser.add_argument("--data", type=Path, default=HERE / "data",
                         help="Path to Cluster or its parent directory")
     parser.add_argument("--out", type=Path, default=HERE / "results")
     parser.add_argument("--refresh", action="store_true", help="Ignore cached features")
@@ -90,6 +90,9 @@ if __name__ == "__main__":
     data = args.data.resolve()
     if (data / "Cluster").is_dir():
         data = data / "Cluster"
+    if not data.is_dir():
+        parser.error(f"Missing Cluster data at {data}. Clone the full task directory or pass --data.")
+    print("Dataset:", data, flush=True)
     torch.set_num_threads(6)
     args.out.mkdir(exist_ok=True, parents=True)
     cluster(data, args.out, args.refresh)

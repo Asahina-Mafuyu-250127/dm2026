@@ -2,17 +2,17 @@
 
 **代码仓库**　[https://github.com/Asahina-Mafuyu-250127/dm2026](https://github.com/Asahina-Mafuyu-250127/dm2026)
 
-本目录可以单独复制和运行，只需课程的 `Cluster` 数据。请在 `task1` 目录执行下面的命令。
+本目录已包含完整课程数据，可单独复制和运行。请在 `task1` 目录执行下面的命令。
 
-## 准备数据
+## 随仓库提供的数据
 
 ```text
-Cluster/
+data/Cluster/
 ├── dataset/              # 600 张 PNG
 └── cluster_labels.json
 ```
 
-默认查找 `../../Cluster`。若单独拿到此文件夹，使用 `--data` 指定数据集目录或其父目录。
+默认读取 `data/Cluster/`，路径相对于本任务的 `run.py`。直接运行即可。`--data` 只用于指定其他副本。请保留 [数据来源和许可](data/README.md) 与 [文件校验清单](data/SHA256SUMS)。
 
 ## 环境和运行
 
@@ -65,4 +65,4 @@ python run.py --data "D:/DM_2026_Dataset/Cluster" --refresh --out results_check
 | `results/clustering.json` | 聚类指标、混淆矩阵、种子稳定性和各类轮廓系数分位数 |
 | `results/clusters.csv` | 每张图的原始簇号 |
 
-公开仓库保留汇总 JSON。逐图 CSV 由本任务运行生成，组内交接包中已附上。方法参考 [ResNet](https://arxiv.org/abs/1512.03385) 和 [K-means++](https://theory.stanford.edu/~sergei/papers/kMeansPP-soda.pdf)。
+公开仓库包含数据集和汇总 JSON。逐图 CSV 由本任务运行生成，组内交接包中已附上。方法参考 [ResNet](https://arxiv.org/abs/1512.03385) 和 [K-means++](https://theory.stanford.edu/~sergei/papers/kMeansPP-soda.pdf)。

@@ -2,12 +2,12 @@
 
 **代码仓库**　[https://github.com/Asahina-Mafuyu-250127/dm2026](https://github.com/Asahina-Mafuyu-250127/dm2026)
 
-本目录可以单独复制和运行，只需课程的 `Image_Anomaly_Detection` 数据。请在 `task2` 目录执行下面的命令。
+本目录已包含完整课程数据，可单独复制和运行。请在 `task2` 目录执行下面的命令。
 
-## 准备数据
+## 随仓库提供的数据
 
 ```text
-Image_Anomaly_Detection/
+data/Image_Anomaly_Detection/
 ├── hazelnut/
 │   ├── train/good/       # 200 张
 │   ├── train/bad/        # 50 张
@@ -16,7 +16,7 @@ Image_Anomaly_Detection/
 └── image_anomaly_labels.json
 ```
 
-默认查找 `../../Image_Anomaly_Detection`。若单独拿到此文件夹，使用 `--data` 指定数据集目录或其父目录。
+默认读取 `data/Image_Anomaly_Detection/`，路径相对于本任务的 `run.py`。直接运行即可。`--data` 只用于指定其他副本。请保留 [数据来源和许可](data/README.md) 与 [文件校验清单](data/SHA256SUMS)。
 
 ## 环境和运行
 
@@ -71,4 +71,4 @@ python run.py --data "D:/DM_2026_Dataset/Image_Anomaly_Detection" --refresh --ou
 | `results/detection.csv` | 测试分数、阈值、预测与标签，1 为异常 |
 | `results/locations.csv` | 每张测试图最远的五个图块，行列编号从 0 到 19 |
 
-公开仓库保留汇总 JSON。逐图 CSV 由本任务运行生成，组内交接包中已附上。方法参考 [ResNet](https://arxiv.org/abs/1512.03385) 和 [PatchCore](https://arxiv.org/abs/2106.08265)。
+公开仓库包含数据集和汇总 JSON。逐图 CSV 由本任务运行生成，组内交接包中已附上。方法参考 [ResNet](https://arxiv.org/abs/1512.03385) 和 [PatchCore](https://arxiv.org/abs/2106.08265)。

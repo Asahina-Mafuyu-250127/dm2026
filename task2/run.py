@@ -110,7 +110,7 @@ def detect(base, out, refresh):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Image anomaly detection")
-    parser.add_argument("--data", type=Path, default=HERE.parent.parent,
+    parser.add_argument("--data", type=Path, default=HERE / "data",
                         help="Path to Image_Anomaly_Detection or its parent directory")
     parser.add_argument("--out", type=Path, default=HERE / "results")
     parser.add_argument("--refresh", action="store_true", help="Ignore cached features")
@@ -118,6 +118,9 @@ if __name__ == "__main__":
     data = args.data.resolve()
     if (data / "Image_Anomaly_Detection").is_dir():
         data = data / "Image_Anomaly_Detection"
+    if not data.is_dir():
+        parser.error(f"Missing Image_Anomaly_Detection data at {data}. Clone the full task directory or pass --data.")
+    print("Dataset:", data, flush=True)
     torch.set_num_threads(6)
     args.out.mkdir(exist_ok=True, parents=True)
     detect(data, args.out, args.refresh)
