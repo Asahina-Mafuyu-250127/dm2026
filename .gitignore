@@ -1,0 +1,20 @@
+# Keep the public repository limited to source, instructions and aggregate scores.
+.cache/
+__pycache__/
+.venv/
+work/
+report/
+results/*.csv
+*.pth
+*.npz
+*.zip
+*.pdf
+*.doc*
+*.png
+*.ttf
+*.ttc
+Cluster/
+Image_Anomaly_Detection/
+.env
+.idea/
+.vscode/
