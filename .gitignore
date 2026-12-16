@@ -1,4 +1,4 @@
-# Keep the public repository limited to source, instructions and aggregate scores.
+# Local environments, feature caches and generated per-image predictions
 .cache/
 __pycache__/
 .venv/
@@ -13,8 +13,15 @@ report/
 *.png
 *.ttf
 *.ttc
-Cluster/
-Image_Anomaly_Detection/
 .env
 .idea/
 .vscode/
+.DS_Store
+Thumbs.db
+
+# Only the two datasets used by the image experiments are tracked.
+/Cluster/
+/Image_Anomaly_Detection/
+!/task1/data/Cluster/dataset/*.png
+!/task2/data/Image_Anomaly_Detection/*/train/*/*.png
+!/task2/data/Image_Anomaly_Detection/*/test/*.png

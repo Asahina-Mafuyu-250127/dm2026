@@ -1,0 +1,4 @@
+# Do not change the bytes of course PNGs or label JSON on checkout.
+/task1/data/** -text -delta
+/task2/data/** -text -delta
+*.png binary
