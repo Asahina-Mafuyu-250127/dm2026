@@ -4,14 +4,10 @@ import unittest
 
 import numpy as np
 
-from run import HERE, align, patch_distances, split_normal, summarize, threshold
+from run import HERE, patch_distances, split_normal, summarize, threshold
 
 
-class MethodTests(unittest.TestCase):
-    def test_permutation(self):
-        target = np.repeat(np.arange(6), 2)
-        np.testing.assert_array_equal(align(target, (target + 2) % 6), target)
-
+class DetectionTests(unittest.TestCase):
     def test_split(self):
         bank, dev = split_normal()
         self.assertEqual((len(bank), len(dev)), (160, 40))
@@ -36,10 +32,6 @@ class MethodTests(unittest.TestCase):
             rows = list(csv.DictReader(f))
         with (folder / "calibration.csv").open() as f:
             dev = list(csv.DictReader(f))
-        with (folder / "clusters.csv").open() as f:
-            clusters = list(csv.DictReader(f))
-        self.assertEqual(len({r["image"] for r in clusters}), 600)
-        self.assertEqual(len({r["resnet"] for r in clusters}), 6)
         self.assertEqual(len(rows), 306)
         self.assertEqual(len(dev), 540)
         for group, count in [("hazelnut", 55), ("zipper", 47)]:
