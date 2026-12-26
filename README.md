@@ -1,8 +1,8 @@
 # 数据挖掘导论 2026 · 四项必做任务
 
-[代码仓库](https://github.com/Asahina-Mafuyu-250127/dm2026) · [完整报告 PDF](report/course-report.pdf) · [LaTeX 正文及编译说明](report/) · [任务 3、4 专项说明](README34.md)
+[代码仓库](https://github.com/Asahina-Mafuyu-250127/dm2026) · [完整报告 PDF](report/course-report.pdf) · [LaTeX 正文及编译说明](report/)
 
-四个实验均支持 CPU。各自的输入数据、运行入口、测试和结果都在对应目录内。**运行全部任务需依次执行 `verify.py` 和 `verify34.py`**，前者负责图像，后者负责天气和甲状腺数据。
+四个实验均支持 CPU。各自的输入数据、运行入口、测试和结果都在对应目录内。在仓库根目录安装 `requirements.txt` 后，执行 **`python verify.py`** 即可校验数据并依次运行四项实验和测试。
 
 | 任务与独立说明 | 输入 | 方法 | 结果 |
 |---|---|---|---|
@@ -22,9 +22,8 @@ git clone --depth 1 https://github.com/Asahina-Mafuyu-250127/dm2026.git
 cd dm2026
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements34.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe verify.py
-.\.venv\Scripts\python.exe verify34.py
 ```
 
 ### Linux 或 macOS
@@ -35,22 +34,22 @@ cd dm2026
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt -r requirements34.txt
+python -m pip install -r requirements.txt
 python verify.py
-python verify34.py
 ```
 
 ## 按需检查
 
-以下命令在仓库根目录执行，`python` 指虚拟环境解释器。两套验证入口先按 SHA-256 清单检查原始数据，再运行对应实验和单元测试。仅校验数据时不需要第三方库。
+以下命令在仓库根目录执行，`python` 指虚拟环境解释器。脚本先按 SHA-256 清单检查原始数据，再运行对应实验和单元测试。仅校验数据时不需要第三方库。
 
 | 目的 | 命令 |
 |---|---|
-| 仅校验四项数据 | 分别运行 `python verify.py --data-only`、`python verify34.py --data-only` |
+| 仅校验四项数据 | `python verify.py --data-only` |
 | 聚类 | `python verify.py --task task1` |
 | 图像异常检测 | `python verify.py --task task2` |
-| 天气预测 | `python verify34.py --task task3` |
-| 甲状腺异常检测 | `python verify34.py --task task4` |
+| 天气预测 | `python verify.py --task task3` |
+| 甲状腺异常检测 | `python verify.py --task task4` |
+| 重绘全部报告图表 | `python report/plot.py` |
 | 重新提取图像特征 | `python task1/run.py --refresh` 或 `python task2/run.py --refresh` |
 
 单独运行时，也可进入任一任务目录，执行 `python -m pip install -r requirements.txt` 和 `python run.py`。程序按脚本位置定位默认数据；`--data` 接受任务 1、2 的数据目录、任务 3 的 CSV 文件或任务 4 的 thyroid 目录。默认写入各自的 `results/`；保留原结果可指定 `--out`。

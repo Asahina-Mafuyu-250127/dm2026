@@ -12,6 +12,8 @@
 
 ## 数据与结果
 
+在仓库根目录执行 `python -m pip install -r requirements.txt`，再执行 `python report/plot.py`，即可从仓库保存的结果重绘四幅图。脚本在 `report/figures/` 下同时生成 PDF 和 PNG；编译报告只需 PDF。
+
 - [图像聚类](../task1/results/clustering.json)：用各类轮廓系数的五数概括绘制图 1。
 - [图像异常检测](../task2/results/anomaly.json)：图 2 使用三种方法在两个测试集上的精确率和召回率。
 - [单步预测](../task3/results/predictions.csv)：图 3 选取 2020 年 5 月 26 日的连续 144 条预测。

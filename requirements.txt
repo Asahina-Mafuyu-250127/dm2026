@@ -1,2 +1,5 @@
 -r task1/requirements.txt
 -r task2/requirements.txt
+-r task3/requirements.txt
+-r task4/requirements.txt
+matplotlib>=3.8,<3.11

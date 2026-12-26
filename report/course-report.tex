@@ -51,9 +51,9 @@ We study how feature representations and decision thresholds affect four data mi
 \subsection{后续验证}
 当前结论仅覆盖给定划分。图像任务可引入背景变化和不同批次的样本；天气任务可按月份做滚动验证；甲状腺任务可在新的正常样本上重新估计阈值。所有新增选择均应在独立测试之前完成。
 \subsection{实验复现}
-建议使用 64 位 Python 3.11。在项目根目录安装 \texttt{requirements.txt} 与 \texttt{requirements34.txt}，
-分别运行 \texttt{python verify.py} 和 \texttt{python verify34.py}。
-前者复现两项图像实验，后者复现气象和甲状腺实验。两套脚本均校验数据并运行单元测试。
+建议使用 64 位 Python 3.11。在项目根目录运行 \texttt{python -m pip install -r requirements.txt} 安装依赖，
+执行 \texttt{python verify.py} 即可校验数据并运行四项实验和单元测试。
+使用 \texttt{python report/plot.py} 重绘四幅图。
 各目录的 \texttt{results/} 保存对应的汇总 JSON。
 \par\noindent\url{https://github.com/Asahina-Mafuyu-250127/dm2026}
 
