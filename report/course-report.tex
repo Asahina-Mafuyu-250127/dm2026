@@ -1,0 +1,64 @@
+% !TeX program = pdflatex
+\documentclass[sigconf,nonacm,screen]{acmart}
+\usepackage{styles/course-report}
+\title[数据挖掘导论课程报告]{数据挖掘导论课程报告：图像聚类、异常检测与时间序列预测}
+\author{北京航空航天大学}
+\affiliation{\institution{数据挖掘导论课程组作业}\city{北京}}
+\makeatletter
+\def\@ACM@checkaffil{}
+\makeatother
+\begin{abstract}
+本报告在四个课程数据集上比较特征表示、距离度量和阈值选择。六类图像经 ResNet-18 提取特征后，K-means 在 600 张图像上全部分对，但均值颜色的轮廓系数反而更高。利用正常图块的近邻距离检测缺陷，榛子和拉链的 F1 分别为 0.9655 和 0.8333。天气预测使用过去两小时的 21 项指标，增量岭回归将下一时刻二氧化碳浓度的均方根误差降低 4.10\%。在甲状腺数据上，仅用正常记录构建的近邻检测器检出 94 个阳性中的 88 个，同时误报 93 个。对照实验表明，评价方法需要同时考虑数据结构、预测时点以及错误的代价。
+
+\noindent\textbf{关键词}\quad 图像聚类；异常检测；增量回归；近邻距离
+\par\medskip
+{\normalfont\zihao{5}\noindent\textbf{Abstract}\quad
+We study how feature representations and decision thresholds affect four data mining tasks. K-means on ResNet-18 features recovered all six image categories, although mean colors produced a higher silhouette score. Local patch matching achieved F1 scores of 0.9655 for hazelnuts and 0.8333 for zippers. Ridge regression on changes in carbon dioxide concentration reduced one-step RMSE by 4.10\% relative to persistence. On thyroid records, a nearest-neighbor detector calibrated with normal samples identified 88 of 94 positives but raised 93 false alarms.
+\par\noindent\raggedright\textbf{Key words}\quad image clustering; anomaly detection; ridge regression; nearest neighbors\par}
+\end{abstract}
+\begin{document}
+\maketitle
+\section{引言与实验设置}
+\subsection{研究问题}
+同一张图像在两个任务中需要不同的表示。聚类关注物体整体是否相似，缺陷检测则需要保留局部异常。为区分这两种需求，我们使用同一预训练残差网络 \cite{resnet}，分别提取整图向量和局部图块，再与更简单的特征作对照。
+
+\subsection{数据与评价协议}
+图像来自课程重新组织的 MVTec AD 子集 \cite{mvtec}。任务一只在评估时使用类别标签；任务二可以用训练集内的异常图选择阈值。任务三严格按目标时刻切分，任务四只用正常样本校准。四个实验均保留对照方法及其结果。
+
+\subsection{实验环境}
+四项任务均提供 CPU 运行入口。图像实验的依赖文件指定 PyTorch 2.8.0、torchvision 0.23.0 与 scikit-learn 1.6.1。天气和甲状腺实验在 Windows、Python 3.12、NumPy 2.3.5 和 scikit-learn 1.7.2 下复核。
+
+\subsection{结果来源}
+任务一、二依据原仓库的代码和汇总结果分析。任务三、四从课程 CSV 重新计算并核对逐条预测。为便于比较，各章依次说明问题定义、特征处理、方法设计与实验结果。
+\input{task1}
+\FloatBarrier
+\input{task2}
+\FloatBarrier
+\input{task3}
+\FloatBarrier
+\input{task4}
+\FloatBarrier
+\section{总结与讨论}
+\subsection{特征要匹配预测对象}
+颜色空间的簇更紧，却把部分药片与瓶子分在了一起。对于背景和拍摄条件相对稳定的图像，缩略像素也能准确区分类别。若要识别表面缺陷，则需要保留位置和局部纹理。拉链上的全局方法有 8 次误报，改用 Top-5 后减少到 6 次，且未增加漏报。
+
+\subsection{排序与阈值应当分开评价}
+榛子实验中，Top-5 分数把所有异常图排在正常图之前，但主阈值仍漏掉一例。甲状腺实验中，正常记录占 95.14\%，将所有记录判为正常反而能获得比近邻模型更高的准确率。这两个例子说明，排序指标需要和具体阈值下的错误计数一起报告。
+
+\subsection{先确定基线，再讨论增益}
+天气测试集上，沿用上次实测值已经可以解释较大比例的变化。全指标岭回归降低了大误差的影响，但在平稳片段中不占优势。若应用更重视典型偏差，应优先比较平均绝对误差；若希望减少大幅偏离，则均方根误差更有参考价值。
+
+\subsection{后续验证}
+当前结论仅覆盖给定划分。图像任务可引入背景变化和不同批次的样本；天气任务可按月份做滚动验证；甲状腺任务可在新的正常样本上重新估计阈值。所有新增选择均应在独立测试之前完成。
+\subsection{实验复现}
+建议使用 64 位 Python 3.11。在项目根目录安装 \texttt{requirements.txt} 与 \texttt{requirements34.txt}，
+分别运行 \texttt{python verify.py} 和 \texttt{python verify34.py}。
+前者复现两项图像实验，后者复现气象和甲状腺实验。两套脚本均校验数据并运行单元测试。
+各目录的 \texttt{results/} 保存对应的汇总 JSON。
+\par\noindent\url{https://github.com/Asahina-Mafuyu-250127/dm2026}
+
+\begin{thebibliography}{2}
+\bibitem{resnet} K. He, X. Zhang, S. Ren, and J. Sun. Deep Residual Learning for Image Recognition. CVPR, 2016, pp. 770–778.
+\bibitem{mvtec} P. Bergmann, M. Fauser, D. Sattlegger, and C. Steger. MVTec AD — A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection. CVPR, 2019, pp. 9592–9600.
+\end{thebibliography}
+\end{document}

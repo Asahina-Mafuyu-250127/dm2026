@@ -1,17 +1,19 @@
-# 数据挖掘导论 2026 · 程序运行说明
+# 数据挖掘导论 2026 · 四项必做任务
 
-**代码仓库**　[https://github.com/Asahina-Mafuyu-250127/dm2026](https://github.com/Asahina-Mafuyu-250127/dm2026)
+[代码仓库](https://github.com/Asahina-Mafuyu-250127/dm2026) · [完整报告 PDF](report/course-report.pdf) · [LaTeX 正文及编译说明](report/) · [任务 3、4 专项说明](README34.md)
 
-两个任务均已附原始 PNG 和标签 JSON，共约 1.04 GiB。普通 Git 克隆即可，无需 Git LFS、课程网盘或手动解压。程序按脚本所在目录定位数据，不依赖原电脑的路径。两个任务可分别运行，均支持 CPU。
+四个实验均支持 CPU。各自的输入数据、运行入口、测试和结果都在对应目录内。**运行全部任务需依次执行 `verify.py` 和 `verify34.py`**，前者负责图像，后者负责天气和甲状腺数据。
 
-| 任务 | 独立运行说明 | 仓库内数据 | 汇总结果 |
-| --- | --- | --- | --- |
-| 1 · 图像无监督聚类 | [task1](task1/README.md) | [600 张图与标签](task1/data/Cluster/) | [clustering.json](task1/results/clustering.json) |
-| 2 · 图像异常检测 | [task2](task2/README.md) | [602 张图与标签](task2/data/Image_Anomaly_Detection/) | [anomaly.json](task2/results/anomaly.json) |
+| 任务与独立说明 | 输入 | 方法 | 结果 |
+|---|---|---|---|
+| [1 · 图像无监督聚类](task1/README.md) | [600 张图，6 类](task1/data/Cluster/) | ResNet-18 全局特征与 K-means | [clustering.json](task1/results/clustering.json) |
+| [2 · 图像异常检测](task2/README.md) | [榛子和拉链，共 602 张](task2/data/Image_Anomaly_Detection/) | 正常图块近邻距离与 Top-5 聚合 | [anomaly.json](task2/results/anomaly.json) |
+| [3 · 时间序列预测](task3/README.md) | [26,200 条气象记录](task3/data/weather.csv) | 12 步窗口与增量岭回归 | [forecast.json](task3/results/forecast.json) |
+| [4 · 无监督疾病判断](task4/README.md) | [3,772 条脱敏记录](task4/data/thyroid/) | 正常样本校准的 10 近邻距离 | [thyroid.json](task4/results/thyroid.json) |
 
-## 从一台新电脑开始
+## 环境与运行
 
-准备 Git 和 64 位 Python 3.9 至 3.11。下面以 Python 3.11 为例。首次安装依赖、下载预训练权重需要联网。每个任务首次提取特征时自动从 [PyTorch](https://download.pytorch.org/models/resnet18-f37072fd.pth) 下载约 45 MiB 的 ResNet-18 权重并校验，之后使用本地缓存。
+建议统一使用 **64 位 Python 3.11** 和 Git。仓库含约 1.04 GiB 的图像与标签，普通 Git 克隆即可，无需 Git LFS 或手动解压。首次安装依赖需要联网；任务 1、2 各自在首次提取特征时从 [PyTorch](https://download.pytorch.org/models/resnet18-f37072fd.pth) 下载并校验约 45 MiB 的权重，之后复用本地缓存。任务 3、4 不需要预训练权重。
 
 ### Windows PowerShell
 
@@ -20,11 +22,10 @@ git clone --depth 1 https://github.com/Asahina-Mafuyu-250127/dm2026.git
 cd dm2026
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements34.txt
 .\.venv\Scripts\python.exe verify.py
+.\.venv\Scripts\python.exe verify34.py
 ```
-
-已安装其他受支持版本时，请把 `py -3.11` 改成对应版本的 Python 命令。上述方式无需激活虚拟环境。
 
 ### Linux 或 macOS
 
@@ -34,31 +35,37 @@ cd dm2026
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.txt -r requirements34.txt
 python verify.py
+python verify34.py
 ```
 
-## 如何检查
+## 按需检查
 
-`verify.py` 先根据课程原文件的 SHA-256 清单校验数据，再分别启动各目录的 `run.py` 和单元测试。首次运行从图像提取特征。重复运行会复用各目录 `.cache/` 中的特征，但会重新拟合和评估。以下示例的 `python` 指虚拟环境解释器。
+以下命令在仓库根目录执行，`python` 指虚拟环境解释器。两套验证入口先按 SHA-256 清单检查原始数据，再运行对应实验和单元测试。仅校验数据时不需要第三方库。
 
-| 需要做什么 | 在仓库根目录执行 |
-| --- | --- |
-| 只校验数据，无需第三方依赖 | `python verify.py --data-only` |
-| 仅运行和检查任务 1 | `python verify.py --task task1` |
-| 仅运行和检查任务 2 | `python verify.py --task task2` |
-| 从原图重算聚类 | `python task1/run.py --refresh` |
-| 从原图重算异常检测 | `python task2/run.py --refresh` |
+| 目的 | 命令 |
+|---|---|
+| 仅校验四项数据 | 分别运行 `python verify.py --data-only`、`python verify34.py --data-only` |
+| 聚类 | `python verify.py --task task1` |
+| 图像异常检测 | `python verify.py --task task2` |
+| 天气预测 | `python verify34.py --task task3` |
+| 甲状腺异常检测 | `python verify34.py --task task4` |
+| 重新提取图像特征 | `python task1/run.py --refresh` 或 `python task2/run.py --refresh` |
 
-也可以只进入 `task1` 或 `task2`，安装该文件夹下的 `requirements.txt` 并执行 `python run.py`。默认路径分别是 `task1/data/Cluster/` 和 `task2/data/Image_Anomaly_Detection/`。使用外部副本时可给相应的 `run.py` 加 `--data`。
+单独运行时，也可进入任一任务目录，执行 `python -m pip install -r requirements.txt` 和 `python run.py`。程序按脚本位置定位默认数据；`--data` 接受任务 1、2 的数据目录、任务 3 的 CSV 文件或任务 4 的 thyroid 目录。默认写入各自的 `results/`；保留原结果可指定 `--out`。
 
 ## 结果核对
 
-- **任务 1** 在 `task1/results/` 生成指标和 600 张图的原始簇号。ResNet-18 + K-means 的 ACC、ARI、NMI 均为 1.0000，平均轮廓系数为 0.6847。
-- **任务 2** 在 `task2/results/` 生成检测指标、阈值校准记录、逐图预测和图块位置。Top-5 方法的榛子 F1 为 0.9655，拉链 F1 为 0.8333，合计 6 个误报和 1 个漏报。
+| 任务 | 主方法结果 | 明细输出 |
+|---|---|---|
+| 1 | ACC、ARI、NMI 均为 1.0000，平均轮廓系数 0.6847 | 原始簇号 clusters.csv |
+| 2 | 榛子 F1 0.9655，拉链 F1 0.8333；共 6 个误报、1 个漏报 | detection.csv、calibration.csv、locations.csv |
+| 3 | 5,177 个测试窗口；MAE 1.8275 ppm，RMSE 3.2643 ppm，R² 0.9793 | [逐点预测](task3/results/predictions.csv) |
+| 4 | 5% 校准目标下检出 88/94 例；ROC-AUC 0.9787，AP 0.8191，F1 0.6400 | [预测](task4/results/predictions.csv)、[校准分数](task4/results/calibration.csv) |
 
-完整运行会分别显示 3 项聚类测试和 4 项检测测试的结果。不同平台的浮点数末位可能略有差异。仓库保留汇总 JSON，逐图 CSV 由程序生成。
+任务 1、2 的逐图 CSV 在本地运行时生成。图像特征保存在各自的 `.cache/`，再次运行仍会重新拟合和评估。四项任务依次包含 3、4、2、3 项测试。不同平台的浮点数末位可能略有差异。
 
 ## 数据来源
 
-课程使用 [MVTec AD](https://www.mvtec.com/research-teaching/datasets/mvtec-ad) 的图像子集，按课程任务重新组织文件和划分。图像遵循 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)，仅供非商业使用。详见[聚类数据说明](task1/data/README.md)和[异常检测数据说明](task2/data/README.md)。
+[课程云盘](https://bhpan.buaa.edu.cn/link/AA29E06E1DF21C419D9A1F56FFB409B665)提供四项数据、作业说明和 LaTeX 模板。图像为按课程任务重新组织的 [MVTec AD](https://www.mvtec.com/research-teaching/datasets/mvtec-ad) 子集，遵循 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)，仅供非商业使用。详见[聚类数据说明](task1/data/README.md)和[异常检测数据说明](task2/data/README.md)。
